@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import TestimonialSection from "@/components/HomePage/TestimonialSection";
 import { buildFileUrl } from "@/lib/config";
+import { normalizeArrows } from "@/lib/arrows";
 import {
   getEarlyBirdJourneyIds,
   getVisibleOfferMessage,
@@ -383,8 +384,8 @@ tabs.itinerary = {
 
 return {
      day: a.field_day_number,
-     cityPair: a.field_city_pair || "",
-     title: a.field_day_title || "",
+     cityPair: normalizeArrows(a.field_city_pair),
+     title: normalizeArrows(a.field_day_title),
      // Prefer the day's Private/Tailor hotel type when one is configured;
      // otherwise show the regular hotel referenced by field_stay.
      stay: tailorCard?.name || hotel?.attributes?.title || "",
