@@ -7,6 +7,7 @@ import { useEffect, useLayoutEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { isInspirationalJourney } from "@/lib/journeyExperienceType";
 import { slugify } from "@/lib/slugify";
+import { normalizeArrows } from "@/lib/arrows";
 import { pickPriorityDeparture } from "@/lib/departures";
 import {
   getEarlyBirdJourneyIds,
@@ -202,7 +203,7 @@ function getItinerary(journey, included, isInspirational) {
             item.id === relationshipRefs(day.relationships?.field_stay)[0]?.id &&
             item.attributes?.status !== false,
         )?.attributes?.title ||
-        day.attributes?.field_city_pair ||
+        normalizeArrows(day.attributes?.field_city_pair) ||
         "",
       }));
 }
