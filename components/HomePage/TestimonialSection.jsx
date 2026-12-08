@@ -145,6 +145,7 @@ function TestimonialModal({ testimonial, onClose }) {
             <p className="mt-2 text-[13px] font-bold text-[#111111] tracking-tight">
               {testimonial.name}
             </p>
+            <TestimonialJourney journey={testimonial.journey} />
           </div>
 
           <div className="relative flex-1 pt-8 pb-8">
@@ -176,6 +177,17 @@ function TestimonialModal({ testimonial, onClose }) {
       </div>
     </div>,
     document.body,
+  );
+}
+
+// Journey line under the guest's name. `w-0 min-w-full` makes it wrap to the
+// photo's width instead of stretching the frame when the name is long.
+function TestimonialJourney({ journey }) {
+  if (!journey) return null;
+  return (
+    <p className="mt-0.5 w-0 min-w-full text-[12px] leading-snug text-[#555555] tracking-tight">
+      {journey}
+    </p>
   );
 }
 
@@ -247,9 +259,24 @@ export default function TestimonialSection({
       .replace(/\u00a0/g, " ")
       .trim();
 
+    // JOURNEY: free text typed by the editor (for trips not on the website)
+    // wins; otherwise the title of the linked journey.
+    const journeyRel = item.relationships?.field_testimonial_journey?.data;
+    const journeyIds = (Array.isArray(journeyRel) ? journeyRel : [journeyRel])
+      .filter(Boolean)
+      .map((j) => j.id);
+    const linkedJourney = included.find((inc) => journeyIds.includes(inc.id));
+    const journeyText = attributes.field_testimonial_journey_name;
+    const journey = (
+      (typeof journeyText === "string" ? journeyText : journeyText?.value) ||
+      linkedJourney?.attributes?.title ||
+      ""
+    ).trim();
+
     return {
       id: item.id,
       name: capitalizeFirst(name),
+      journey,
       image: imageUrl,
       quote: capitalizeFirst(quote),
     };
@@ -307,6 +334,7 @@ export default function TestimonialSection({
               <p className="mt-3 text-[13px] font-bold text-[#111111] tracking-tight">
                 {current.name}
               </p>
+              <TestimonialJourney journey={current.journey} />
             </div>
 
             <div className="relative flex-1 py-4 px-10">
@@ -366,6 +394,7 @@ export default function TestimonialSection({
                   <p className="mt-3 text-[13px] font-bold text-[#111111]">
                     {item.name}
                   </p>
+                  <TestimonialJourney journey={item.journey} />
                 </div>
 
                 <div className="relative mt-8">
