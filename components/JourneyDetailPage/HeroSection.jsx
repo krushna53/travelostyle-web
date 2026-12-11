@@ -494,6 +494,7 @@ export default function HeroSection({
           <CurateJourneyForm
             isOpen={isCurateFormOpen}
             onClose={() => setIsCurateFormOpen(false)}
+            journeyTitle={journey?.title || ""}
           />
         ) : (
         <BuildYourJourneyForm

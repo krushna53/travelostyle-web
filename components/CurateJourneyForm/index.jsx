@@ -78,7 +78,10 @@ const SelectField = ({ label, name, value, onChange, options, placeholder, error
   </div>
 );
 
-export default function CurateJourneyForm({ isOpen, onClose, onSubmit }) {
+// `journeyTitle`: the journey the visitor was viewing when they opened the
+// form (Tailor Made journey pages). Empty from the itinerary listing, so the
+// webform's `journey_title` element must not be required.
+export default function CurateJourneyForm({ isOpen, onClose, onSubmit, journeyTitle = "" }) {
   const [formData, setFormData] = useState(initialFormData);
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -154,6 +157,7 @@ export default function CurateJourneyForm({ isOpen, onClose, onSubmit }) {
         travel_year: formData.travelYear.trim(),
         message: formData.message.trim(),
         consent: formData.consent ? "1" : "0",
+        journey_title: journeyTitle,
       };
 
       const response = await fetch("/api/webform-submit", {
