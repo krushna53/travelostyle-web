@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "@/components/SafeImage";
 import Link from "next/link";
 import TalkToAdvisorButton from "@/components/GeneralInquiryForm/TalkToAdvisorButton";
+import { TRAVEL_INSURANCE_URL } from "@/lib/insurance";
 import { destinationParams } from "@/lib/destinationParams";
 import { useRouter } from "next/navigation";
 import { ChevronDown, ChevronUp, X } from "lucide-react";
@@ -562,6 +563,9 @@ export default function SearchBar({
           Speak to our travel advisor <a href="tel:+17735039742">+1773 896 0123</a> | open  9am-5pm CST
         </p>
         <div className="flex items-center gap-4 md:gap-6">
+          <a href={TRAVEL_INSURANCE_URL} target="_blank" rel="noopener noreferrer" className="hidden md:inline">
+            Travel Insurance
+          </a>
           <Link href="/faqs">FAQs</Link>
           <TalkToAdvisorButton className="hidden md:block">
             Contact Us
@@ -618,6 +622,15 @@ export default function SearchBar({
   <Link href="/special-offers" className="text-left hover:underline">
     Offers
   </Link>
+
+  <a
+    href={TRAVEL_INSURANCE_URL}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="text-left hover:underline"
+  >
+    Travel Insurance
+  </a>
 
   <Link href="https://buy.stripe.com/eVqeV630mf347Gwb3yfjG01" className="text-left hover:underline">
     Pay by Stripe

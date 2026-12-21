@@ -4,6 +4,7 @@ import Image from "@/components/SafeImage";
 import MobileMegaMenu from "./MobileMegaMenu";
 import Link from "next/link";
 import TalkToAdvisorButton from "@/components/GeneralInquiryForm/TalkToAdvisorButton";
+import { TRAVEL_INSURANCE_URL } from "@/lib/insurance";
 
 export default function SearchHeader({
   menuOpen,
@@ -35,6 +36,9 @@ export default function SearchHeader({
         </p>
 
         <div className="flex items-center gap-4 md:gap-6">
+          <a href={TRAVEL_INSURANCE_URL} target="_blank" rel="noopener noreferrer" className="hidden md:inline">
+            Travel Insurance
+          </a>
           <Link href="/faqs">FAQs</Link>
           <TalkToAdvisorButton className="hidden min-[1191px]:block">
             Contact Us
