@@ -2,6 +2,7 @@
 
 import Image from "@/components/SafeImage";
 import Link from "next/link";
+import { TRAVEL_INSURANCE_URL } from "@/lib/insurance";
 
 export default function MobileMegaMenu({
   menuOpen,
@@ -90,6 +91,15 @@ export default function MobileMegaMenu({
             >
               Offers
             </Link>
+
+            <a
+              href={TRAVEL_INSURANCE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-left text-white text-[18px] font-medium"
+            >
+              Travel Insurance
+            </a>
 
             <Link
               href="https://buy.stripe.com/eVqeV630mf347Gwb3yfjG01"
