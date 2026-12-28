@@ -1,7 +1,23 @@
 "use client";
 
 import { useState } from "react";
+import TravelInsuranceButton from "@/components/TravelInsuranceButton";
 import styles from "./AdditionalInformationSection.module.css";
+
+export const isInsuranceItem = (item) => /insurance/i.test(item?.title || "");
+
+// Every journey shows a "Travel Insurance" item with the partner quote
+// button. Journeys whose Drupal Additional Information has no such item get
+// one added to the first group, so the button is never missing.
+export function withInsuranceItem(groups) {
+  if (!groups?.length) return groups;
+  if (groups.some((group) => group.items?.some(isInsuranceItem))) return groups;
+  const [first, ...rest] = groups;
+  return [
+    { ...first, items: [...(first.items || []), { title: "Travel Insurance", content: "" }] },
+    ...rest,
+  ];
+}
 
 export const DEFAULT_ADDITIONAL_INFO = [
   {
@@ -10,7 +26,11 @@ export const DEFAULT_ADDITIONAL_INFO = [
       { title: "Best Season", content: "<p>Content coming soon.</p>" },
       { title: "Visa Requirements", content: "<p>Content coming soon.</p>" },
       { title: "Cancellation Policy", content: "<p>Content coming soon.</p>" },
-      { title: "Travel Insurance", content: "<p>Content coming soon.</p>" },
+      {
+        title: "Travel Insurance",
+        content:
+          "<p>We strongly recommend comprehensive travel insurance for every journey. Get an instant quote from our insurance partner.</p>",
+      },
     ],
   },
   {
@@ -55,10 +75,17 @@ function AccordionItem({ item }) {
         }`}
       >
         <div className="overflow-hidden">
-          <div
-            className={`${styles.infoRichText} border-t border-[#E5E5E5] px-[1.4vw] py-[1.2vw] text-left text-[16px] leading-[1.7] text-[#333]`}
-            dangerouslySetInnerHTML={{ __html: item.content }}
-          />
+          <div className="border-t border-[#E5E5E5] px-[1.4vw] py-[1.2vw]">
+            {item.content && (
+              <div
+                className={`${styles.infoRichText} text-left text-[16px] leading-[1.7] text-[#333]`}
+                dangerouslySetInnerHTML={{ __html: item.content }}
+              />
+            )}
+            {isInsuranceItem(item) && (
+              <TravelInsuranceButton className={item.content ? "mt-[1vw]" : ""} />
+            )}
+          </div>
         </div>
       </div>
     </div>
@@ -66,8 +93,9 @@ function AccordionItem({ item }) {
 }
 
 export default function AdditionalInformationSection({ drupalData }) {
-  const groups =
-    drupalData && drupalData.length > 0 ? drupalData : DEFAULT_ADDITIONAL_INFO;
+  const groups = withInsuranceItem(
+    drupalData && drupalData.length > 0 ? drupalData : DEFAULT_ADDITIONAL_INFO,
+  );
 
   return (
     <div className="bg-[#fafafa] px-[8vw] py-[3vw]">

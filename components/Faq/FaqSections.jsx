@@ -33,7 +33,7 @@ function linkifyPhones(text) {
  *     TravelOStyle based" row (208 tall, 3 lines) is matched with
  *     1px above the first line box and 31px under the last.
  */
-function FaqItem({ question, answer, defaultOpen = false }) {
+function FaqItem({ question, answer, link, defaultOpen = false }) {
   const [open, setOpen] = useState(defaultOpen);
   const id = useId();
   const buttonId = `${id}-button`;
@@ -77,6 +77,19 @@ function FaqItem({ question, answer, defaultOpen = false }) {
         <div className="min-h-0 overflow-hidden">
           <p className="px-5 pb-5 text-[14px] leading-[24px] font-light tracking-[0.05em] text-black md:pt-px md:pr-12 md:pb-[31px] md:pl-[52px] md:text-[18px] md:leading-[32px] lg:pr-[140px]">
             {linkifyPhones(answer)}
+            {link && (
+              <>
+                {" "}
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-normal text-[#2D3482] underline"
+                >
+                  {link.label}
+                </a>
+              </>
+            )}
           </p>
         </div>
       </div>

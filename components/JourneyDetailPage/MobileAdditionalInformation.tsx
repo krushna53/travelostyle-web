@@ -2,7 +2,12 @@
 
 import Image from "@/components/SafeImage";
 import React, { useState } from "react";
-import { DEFAULT_ADDITIONAL_INFO } from "./AdditionalInformationSection";
+import TravelInsuranceButton from "@/components/TravelInsuranceButton";
+import {
+  DEFAULT_ADDITIONAL_INFO,
+  isInsuranceItem,
+  withInsuranceItem,
+} from "./AdditionalInformationSection";
 import styles from "./MobileAdditionalInformation.module.css";
 
 interface InfoItem {
@@ -41,10 +46,17 @@ function AccordionItem({ item }: { item: InfoItem }) {
         }`}
       >
         <div className="overflow-hidden">
-          <div
-            className={`${styles.infoRichText} border-t border-[#E5E5E5] p-4 text-sm leading-relaxed text-[#333]`}
-            dangerouslySetInnerHTML={{ __html: item.content }}
-          />
+          <div className="border-t border-[#E5E5E5] p-4">
+            {item.content && (
+              <div
+                className={`${styles.infoRichText} text-sm leading-relaxed text-[#333]`}
+                dangerouslySetInnerHTML={{ __html: item.content }}
+              />
+            )}
+            {isInsuranceItem(item) && (
+              <TravelInsuranceButton className={item.content ? "mt-3" : ""} />
+            )}
+          </div>
         </div>
       </div>
     </div>
@@ -58,8 +70,9 @@ export default function MobileAdditionalInformation({
   onBack: () => void;
   drupalData?: InfoGroup[] | null;
 }) {
-  const groups =
-    drupalData && drupalData.length > 0 ? drupalData : DEFAULT_ADDITIONAL_INFO;
+  const groups: InfoGroup[] = withInsuranceItem(
+    drupalData && drupalData.length > 0 ? drupalData : DEFAULT_ADDITIONAL_INFO,
+  );
 
   return (
     <div className="max-w-md mx-auto min-h-screen bg-[#fafafa] p-6 font-sans">
